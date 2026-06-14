@@ -1,203 +1,139 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 export default function OurCoaches() {
   const coaches = useMemo(
     () => [
       {
-        name: "MARCUS RODRIGUEZ",
+        name: "Marcus Rodriguez",
         role: "Strength & Conditioning",
-        bio:
-          "15+ years of competitive powerlifting experience. Specializes in compound movements and progressive overload.",
+        focus: "Powerlifting, hypertrophy, barbell technique",
+        bio: "Builds simple strength systems for members who want visible progress without overcomplicating the week.",
         img: "https://images.unsplash.com/photo-1541534401786-2077eed87a6f?q=80&w=1200&auto=format&fit=crop",
       },
       {
-        name: "SARAH CHEN",
+        name: "Sarah Chen",
         role: "CrossFit & HIIT",
-        bio:
-          "Former Olympic athlete turned coach. Expert in high-intensity training and metabolic conditioning.",
+        focus: "Conditioning, intervals, fat loss",
+        bio: "Keeps sessions intense, controlled, and scalable so beginners and advanced athletes can train side by side.",
         img: "https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=1200&auto=format&fit=crop",
       },
       {
-        name: "DAVID THOMPSON",
+        name: "David Thompson",
         role: "Sports Performance",
-        bio:
-          "Sports scientist with a focus on athletic performance optimization and injury prevention.",
+        focus: "Speed, athletic movement, injury prevention",
+        bio: "Connects gym work to performance with smart progressions, mobility, and movement quality.",
         img: "https://images.unsplash.com/photo-1550345332-09e3ac987658?q=80&w=1200&auto=format&fit=crop",
       },
       {
-        name: "NINA PATEL",
+        name: "Nina Patel",
         role: "Nutrition & Wellness",
-        bio:
-          "Registered dietitian combining nutrition science with sustainable lifestyle changes.",
+        focus: "Nutrition habits, recovery, consistency",
+        bio: "Helps members create habits that support training outside the gym, from food choices to recovery.",
         img: "https://images.unsplash.com/photo-1550525811-e5869dd03032?q=80&w=1200&auto=format&fit=crop",
-      }
+      },
     ],
     []
   );
 
-  // ✅ Mobile dots state
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mobileScrollRef = useRef(null);
-
-  useEffect(() => {
-    const el = mobileScrollRef.current;
-    if (!el) return;
-
-    // Track which card is most visible (closest to container left)
-    const onScroll = () => {
-      const children = Array.from(el.querySelectorAll("[data-coach-card='true']"));
-      if (!children.length) return;
-
-      const left = el.getBoundingClientRect().left;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-
-      children.forEach((child, idx) => {
-        const rect = child.getBoundingClientRect();
-        const dist = Math.abs(rect.left - left);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      });
-
-      setActiveIdx(bestIdx);
-    };
-
-    // Initial + listener
-    onScroll();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const scrollToIndex = (idx) => {
-    const el = mobileScrollRef.current;
-    if (!el) return;
-
-    const children = Array.from(el.querySelectorAll("[data-coach-card='true']"));
-    const target = children[idx];
-    if (!target) return;
-
-    target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-    setActiveIdx(idx);
-  };
+  const [active, setActive] = useState(0);
+  const featured = coaches[active];
 
   return (
-    <section id="coaches" className="section section-charcoal">
+    <section id="coaches" className="section section-dark">
       <div className="container-page">
-        {/* Heading */}
-        <div className="text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-[0.12em] uppercase">
-            MEET OUR{" "}
-            <span className="text-brand-orange">ELITE COACHES</span>
-          </h2>
-          <p className="mt-3 text-sm md:text-base text-white/70 max-w-2xl mx-auto">
-            Train with certified professionals who are passionate about your success
+        <div className="grid gap-8 md:grid-cols-[0.95fr_1.05fr] md:items-end">
+          <div>
+            <span className="section-kicker">Our coaches</span>
+            <h2 className="section-title">Guidance without the guesswork.</h2>
+          </div>
+          <p className="section-copy md:ml-auto">
+            Meet the people who shape the training floor: form checks, smarter
+            sessions, and clear next steps when you need direction.
           </p>
         </div>
 
-        {/* ✅ Desktop / Tablet grid */}
-        <div className="mt-12 hidden md:grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-          {coaches.map((c) => (
-            <CoachCard key={c.name} coach={c} />
-          ))}
-        </div>
+        <div className="mt-10 grid overflow-hidden rounded-md border border-white/10 bg-white/[0.035] lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="relative min-h-[420px] lg:min-h-[560px]">
+            <img
+              src={featured.img}
+              alt={featured.name}
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,6,0.08),rgba(8,8,6,0.9))]" />
 
-        {/* ✅ Mobile: horizontal scroll + dots */}
-        <div className="mt-10 md:hidden">
-          <div
-            ref={mobileScrollRef}
-            className="
-              coach-scroll
-              flex gap-5 overflow-x-auto pb-4
-              snap-x snap-mandatory
-              [-ms-overflow-style:none] [scrollbar-width:none]
-            "
-            style={{ WebkitOverflowScrolling: "touch" }}
-          >
-            {/* hide scrollbar (webkit) */}
-            <style>{`
-              .coach-scroll::-webkit-scrollbar { display: none; }
-            `}</style>
-
-            {coaches.map((c) => (
-              <div
-                key={c.name}
-                data-coach-card="true"
-                className="snap-center shrink-0 w-[clamp(240px,85vw,200px)]"
-              >
-                <CoachCard coach={c} />
+            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+              <div className="max-w-xl">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange">
+                  Featured coach
+                </p>
+                <h3 className="mt-3 text-3xl font-black uppercase leading-none text-white sm:text-4xl">
+                  {featured.name}
+                </h3>
+                <p className="mt-2 text-sm font-black uppercase tracking-[0.12em] text-brand-green">
+                  {featured.role}
+                </p>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/68">
+                  {featured.bio}
+                </p>
               </div>
-            ))}
+            </div>
           </div>
 
-          {/* ✅ Dots indicator (replaces hint text) */}
-          <div className="mt-4 flex items-center justify-center gap-2">
-            {coaches.map((_, i) => {
-              const isActive = i === activeIdx;
+          <div className="divide-y divide-white/10 border-t border-white/10 lg:border-l lg:border-t-0">
+            {coaches.map((coach, index) => {
+              const isActive = index === active;
+
               return (
                 <button
-                  key={i}
-                  onClick={() => scrollToIndex(i)}
-                  aria-label={`Go to coach ${i + 1}`}
+                  key={coach.name}
+                  type="button"
+                  onClick={() => setActive(index)}
                   className={[
-                    "h-2 rounded-full transition",
-                    isActive ? "w-7 bg-white/80" : "w-2 bg-white/25 hover:bg-white/40",
+                    "grid w-full grid-cols-[64px_1fr] gap-4 p-5 text-left transition sm:grid-cols-[84px_1fr]",
+                    isActive
+                      ? "bg-brand-orange text-black"
+                      : "bg-transparent text-white hover:bg-white/[0.055]",
                   ].join(" ")}
-                />
+                >
+                  <img
+                    src={coach.img}
+                    alt=""
+                    className="h-16 w-16 rounded-sm object-cover sm:h-20 sm:w-20"
+                    loading="lazy"
+                  />
+                  <span>
+                    <span
+                      className={[
+                        "block text-base font-black uppercase leading-tight",
+                        isActive ? "text-black" : "text-white",
+                      ].join(" ")}
+                    >
+                      {coach.name}
+                    </span>
+                    <span
+                      className={[
+                        "mt-1 block text-[10px] font-black uppercase tracking-[0.14em]",
+                        isActive ? "text-black/65" : "text-brand-orange",
+                      ].join(" ")}
+                    >
+                      {coach.role}
+                    </span>
+                    <span
+                      className={[
+                        "mt-3 block text-sm leading-relaxed",
+                        isActive ? "text-black/72" : "text-white/52",
+                      ].join(" ")}
+                    >
+                      {coach.focus}
+                    </span>
+                  </span>
+                </button>
               );
             })}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function CoachCard({ coach }) {
-  return (
-    <article
-      className="
-        rounded-2xl overflow-hidden
-        border border-white/10
-        bg-white/5
-        flex flex-col
-        h-full
-        min-h-[520px] md:min-h-[540px]
-      "
-    >
-      {/* ✅ Image area fixed, so all cards match Marcus style */}
-      <div className="relative h-[300px] md:h-[280px] lg:h-[290px] bg-black">
-        <img
-          src={coach.img}
-          alt={coach.name}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-x-0 top-0 h-14 bg-linear-to-b from-black/35 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
-      </div>
-
-      {/* ✅ Text block stretches to fill remaining space */}
-      <div className="p-5 md:p-6 bg-[#2b2b2a] flex flex-col flex-1">
-        <h3 className="font-extrabold tracking-[0.08em] text-white text-sm uppercase">
-          {coach.name}
-        </h3>
-
-        <p className="mt-2 text-sm font-semibold text-brand-orange">
-          {coach.role}
-        </p>
-
-        <p className="mt-3 text-sm text-white/65 leading-relaxed">
-          {coach.bio}
-        </p>
-
-        {/* ✅ Spacer so short text still results in full card like Marcus */}
-        <div className="flex-1" />
-
-        {/* Optional tiny bottom fade line (adds “finished” feel like full cards) */}
-        <div className="mt-5 h-px w-full bg-white/10" />
-      </div>
-    </article>
   );
 }

@@ -6,38 +6,29 @@ export default function Hero() {
     <section className="hero" id="hero">
       <div className="hero-overlay" />
       <div className="hero-content">
-        <div className="mb-6">
-          <span className="badge-green">
-            <svg
-              className="w-4 h-4"
-              fill="var(--color-brand-orange)"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fillRule="evenodd"
-                d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
-                clipRule="evenodd"
-              />
-            </svg>
-            PROFESSIONAL TRAINING FACILITY
+        <div className="mb-7 flex flex-wrap items-center gap-3">
+          <span className="badge-green">OPEN 08:00-22:00</span>
+          <span className="rounded-md border border-white/14 px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-white/60">
+            Free trial by WhatsApp
           </span>
         </div>
 
         <h1 className="hero-headline mb-6">
-          <span className="text-white">TRANSFORM YOUR</span>
+          <span className="text-white">Train hard.</span>
           <br />
-          <span className="text-(--color-brand-orange)">BODY &amp; MIND</span>
+          <span className="text-brand-orange">Stay consistent.</span>
+          <br />
+          <span className="text-white/86">Look different.</span>
         </h1>
 
-        <p className="p-lead text-lg md:text-xl max-w-2xl mb-8">
-          Experience elite-level training with certified professionals,
-          cutting-edge equipment, and personalized programs designed for real
-          results.
+        <p className="p-lead mb-8 max-w-2xl text-lg md:text-xl">
+          Strength training, conditioning, coaching, and simple programs for
+          people who want visible progress without guessing what to do next.
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 mb-12">
           <a href={whatsappLink} className="btn-primary w-full md:w-auto">
-            Start Your Journey
+            Book a free trial
             <svg
               className="w-5 h-5 ml-2"
               fill="none"
@@ -61,22 +52,22 @@ export default function Hero() {
             >
               <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
             </svg>
-            Explore the Gym
+            See the gym
           </a>
         </div>
 
-        <div className="flex flex-row justify-center sm:justify-start gap-6 sm:gap-8 md:gap-12">
+        <div className="grid max-w-3xl grid-cols-3 gap-3 sm:gap-6">
           <div className="stat">
-            <div className="stat-num">2,500+</div>
-            <div className="stat-label">Active Members</div>
+            <div className="stat-num">10+</div>
+            <div className="stat-label">Years coaching</div>
           </div>
           <div className="stat">
-            <div className="stat-num">15+</div>
-            <div className="stat-label">Expert Trainers</div>
+            <div className="stat-num">08</div>
+            <div className="stat-label">Daily classes</div>
           </div>
           <div className="stat">
-            <div className="stat-num">98%</div>
-            <div className="stat-label">Success Rate</div>
+            <div className="stat-num">1:1</div>
+            <div className="stat-label">Coaching plans</div>
           </div>
         </div>
       </div>

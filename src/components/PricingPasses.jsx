@@ -77,28 +77,28 @@ export default function PricingPasses() {
   };
 
   return (
-    <section id="pricing" className="section section-dark pb-8">
-      <div className="container-page border-b border-white/15 pb-16">
-        <div className="text-center">
-          <span className="badge-green">MEMBERSHIP OPTIONS</span>
-          <h2 className="mt-5 text-3xl md:text-5xl font-extrabold tracking-[0.18em] uppercase">
-            OUR GYM PASSES
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm md:text-base text-white/60">
-            Choose the pass that fits your training rhythm. Every option keeps
-            the simple, focused gym access style while giving the section more polish.
+    <section id="pricing" className="section section-dark">
+      <div className="container-page">
+        <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+          <div>
+            <span className="section-kicker">Membership options</span>
+            <h2 className="section-title">Choose the pace. Start today.</h2>
+          </div>
+          <p className="section-copy md:ml-auto">
+            Simple passes for solo training, shared access, or coaching-heavy
+            progress. Book through WhatsApp and we will set up the right start.
           </p>
         </div>
 
-        <div className="mt-7 flex flex-col items-center gap-3">
-          <div className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 text-xs font-semibold text-white/60">
+        <div className="mt-9 flex flex-col items-start gap-3 md:items-end">
+          <div className="inline-flex items-center justify-center rounded-md border border-white/10 bg-white/[0.04] p-1 text-xs font-black uppercase tracking-[0.12em] text-white/55">
             <button
               type="button"
               onClick={() => setBilling("monthly")}
               className={[
-                "rounded-full px-5 py-2 transition",
+                "rounded-sm px-5 py-2 transition",
                 billing === "monthly"
-                  ? "bg-brand-orange text-white"
+                  ? "bg-brand-orange text-black"
                   : "hover:text-white",
               ].join(" ")}
             >
@@ -108,9 +108,9 @@ export default function PricingPasses() {
               type="button"
               onClick={() => setBilling("quarterly")}
               className={[
-                "rounded-full px-5 py-2 transition",
+                "rounded-sm px-5 py-2 transition",
                 billing === "quarterly"
-                  ? "bg-brand-orange text-white"
+                  ? "bg-brand-orange text-black"
                   : "hover:text-white",
               ].join(" ")}
             >
@@ -122,7 +122,7 @@ export default function PricingPasses() {
           </p>
         </div>
 
-        <div className="mt-10 hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <div className="mt-10 hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           {plans.map((p) => (
             <PlanCard
               key={p.id}
@@ -201,20 +201,20 @@ function PlanCard({ plan, billing, whatsappBase }) {
   return (
     <article
       className={[
-        "relative flex h-full min-h-[430px] flex-col overflow-hidden rounded-2xl border px-5 py-8 text-center transition duration-300 xl:px-6",
+        "relative flex h-full min-h-[430px] flex-col overflow-hidden rounded-md border px-5 py-8 transition duration-300 xl:px-6",
         "hover:-translate-y-1 hover:border-brand-orange/60 hover:shadow-[0_24px_70px_rgba(0,0,0,0.35)]",
         plan.popular
-          ? "border-brand-orange/70 bg-[linear-gradient(180deg,rgba(212,117,27,0.18),rgba(255,255,255,0.055))]"
-          : "border-white/10 bg-white/5",
+          ? "border-brand-orange/70 bg-[linear-gradient(180deg,rgba(255,106,26,0.18),rgba(255,255,255,0.045))]"
+          : "border-white/10 bg-white/[0.04]",
       ].join(" ")}
     >
       {plan.popular && (
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-b-xl bg-brand-orange px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white">
+        <div className="absolute right-4 top-4 rounded-sm bg-brand-orange px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-black">
           Popular
         </div>
       )}
 
-      <div className="text-xs tracking-[0.16em] uppercase text-white/70 font-extrabold xl:tracking-[0.22em]">
+      <div className="text-xs tracking-[0.16em] uppercase text-white/70 font-black xl:tracking-[0.22em]">
         {plan.name}
       </div>
 
@@ -222,9 +222,9 @@ function PlanCard({ plan, billing, whatsappBase }) {
         {plan.note}
       </p>
 
-      <div className="mt-5 flex items-end justify-center gap-1">
-        <div className="text-4xl font-extrabold text-white xl:text-5xl">{price}</div>
-        <div className="pb-2 text-white/70 font-extrabold">$</div>
+      <div className="mt-5 flex items-end gap-1">
+        <div className="text-5xl font-black text-white xl:text-6xl">{price}</div>
+        <div className="pb-2 text-white/70 font-black">$</div>
         <div className="pb-2 text-[10px] tracking-[0.18em] uppercase text-white/40">
           {billing === "monthly" ? "/mo" : "/3 mo"}
         </div>
@@ -252,10 +252,10 @@ function PlanCard({ plan, billing, whatsappBase }) {
       <a
         href={whatsappLink}
         className={[
-          "mt-8 inline-flex items-center justify-center rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-[0.12em] transition xl:px-8 xl:tracking-[0.16em]",
+          "mt-8 inline-flex items-center justify-center rounded-md px-5 py-3 text-xs font-black uppercase tracking-[0.12em] transition xl:px-8 xl:tracking-[0.16em]",
           plan.popular
-            ? "bg-brand-orange text-white shadow-[0_14px_30px_rgba(0,0,0,0.35)] hover:brightness-110"
-            : "bg-brand-green text-black shadow-[0_14px_30px_rgba(0,0,0,0.35)] hover:brightness-110",
+            ? "bg-brand-orange text-black shadow-[0_14px_30px_rgba(0,0,0,0.35)] hover:brightness-110"
+            : "border border-white/16 text-white hover:bg-white/8",
         ].join(" ")}
       >
         PURCHASE NOW

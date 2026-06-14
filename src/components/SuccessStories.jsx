@@ -87,18 +87,18 @@ export default function SuccessStories() {
   return (
     <section id="stories" ref={sectionRef} className="section section-dark">
       <div className="container-page">
-        <div className="text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[0.08em] uppercase">
-            <span className="text-white">REAL </span>
-            <span className="text-brand-orange">TRANSFORMATIONS</span>
-          </h2>
-          <p className="mt-4 text-base md:text-lg text-white/60 max-w-2xl mx-auto">
-            These members put in the work and changed their lives. Swipe to see their
-            incredible before &amp; after results.
+        <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+          <div>
+            <span className="section-kicker">Member results</span>
+            <h2 className="section-title">Work you can see.</h2>
+          </div>
+          <p className="section-copy md:ml-auto">
+            Real progress comes from repeated sessions, coaching adjustments,
+            and a plan that survives busy weeks.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {visibleStories.map((s) => (
             <StoryCard key={s.id} story={s} />
           ))}
@@ -135,7 +135,7 @@ export default function SuccessStories() {
 
 function StoryCard({ story }) {
   return (
-    <article className="rounded-2xl border border-white/10 bg-white/5 overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.45)] flex flex-col h-full">
+    <article className="flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-white/[0.04] shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
       <BeforeAfter
         beforeImg={story.beforeImg}
         afterImg={story.afterImg}
@@ -143,14 +143,14 @@ function StoryCard({ story }) {
         durationLabel={story.durationLabel}
       />
 
-      <div className="bg-black/35 px-6 py-5 border-t border-white/10 flex-1 flex flex-col">
+      <div className="flex flex-1 flex-col border-t border-white/10 bg-black/35 px-6 py-5">
         <div className="grid grid-cols-3 gap-4">
           {story.metrics.map((m) => (
             <div key={m.label} className="text-center">
-              <div className="text-brand-orange text-xs font-extrabold">
+              <div className="text-xs font-black text-brand-orange">
                 {m.icon}
               </div>
-              <div className="mt-1 text-white font-extrabold text-xs sm:text-sm">
+              <div className="mt-1 text-xs font-black text-white sm:text-sm">
                 {m.value}
               </div>
               <div className="mt-1 text-[10px] tracking-[0.18em] uppercase text-white/45">
@@ -164,8 +164,8 @@ function StoryCard({ story }) {
           {story.quote}
         </div>
 
-        <div className="mt-auto pt-4 flex items-baseline gap-2">
-          <div className="text-white font-extrabold text-sm">{story.name}</div>
+        <div className="mt-auto flex items-baseline gap-2 pt-4">
+          <div className="text-sm font-black text-white">{story.name}</div>
           <div className="text-white/40 text-xs">Age {story.age}</div>
         </div>
       </div>
@@ -201,19 +201,19 @@ function BeforeAfter({ beforeImg, afterImg, program, durationLabel }) {
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
 
       <div className="absolute top-4 left-4">
-        <span className="rounded-full bg-black/60 border border-white/10 px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-white/80">
+        <span className="rounded-sm border border-white/10 bg-black/60 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/80">
           BEFORE
         </span>
       </div>
 
       <div className="absolute top-4 right-4">
-        <span className="rounded-full bg-brand-orange px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-black font-extrabold">
+        <span className="rounded-sm bg-brand-orange px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-black">
           AFTER
         </span>
       </div>
 
       <div className="absolute bottom-3 left-4">
-        <span className="rounded-lg bg-black/55 border border-white/10 px-3 py-1 text-[10px] tracking-[0.14em] uppercase text-[rgba(92,113,70,0.95)]">
+        <span className="rounded-sm border border-white/10 bg-black/55 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-brand-green">
           {program}
         </span>
       </div>
@@ -229,8 +229,8 @@ function BeforeAfter({ beforeImg, afterImg, program, durationLabel }) {
       >
         <div className="h-full w-[2px] bg-white/70" />
         <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2">
-          <div className="h-10 w-10 rounded-full bg-white/90 grid place-items-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-            <span className="text-black font-extrabold text-lg">&lt;&gt;</span>
+          <div className="grid h-10 w-10 place-items-center rounded-full bg-white/90 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+            <span className="text-lg font-black text-black">&lt;&gt;</span>
           </div>
         </div>
       </div>

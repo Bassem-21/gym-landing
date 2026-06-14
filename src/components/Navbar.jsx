@@ -1,4 +1,18 @@
-export default function Navbar({ isScrolled, onOpenMenu }) {
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBarsStaggered } from "@fortawesome/free-solid-svg-icons";
+
+const NAV_ITEMS = [
+  { label: "Programs", id: "why" },
+  { label: "About", id: "about" },
+  { label: "Coaches", id: "coaches" },
+  { label: "Schedule", id: "schedule" },
+  { label: "Pricing", id: "pricing" },
+  { label: "Results", id: "stories" },
+  { label: "FAQ", id: "faq" },
+  { label: "Contact", id: "contact" },
+];
+
+export default function Navbar({ activeSection, isScrolled, onOpenMenu }) {
   const whatsappLink =
     "https://wa.me/96170134290?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20session";
 
@@ -6,8 +20,16 @@ export default function Navbar({ isScrolled, onOpenMenu }) {
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const offset = id === "hero" ? 0 : 84;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
     }
+  };
+
+  const isActive = (id) => {
+    if (id === "why") return activeSection === "why";
+    if (id === "contact") return activeSection === "contact";
+    return activeSection === id;
   };
 
   return (
@@ -17,59 +39,21 @@ export default function Navbar({ isScrolled, onOpenMenu }) {
           <span className="logo-elite-elite">ELITE</span>
           <span className="logo-elite-fit">FIT</span>
         </div>
-       {/* <div className="logo-elite">
-          <img
-            src="../public/vite.svg"   // put your logo inside public/logo.png
-            alt="Elite Fit Logo"
-            className="h-10 w-auto object-contain"
-            onClick={(e) => handleScroll(e, "hero")}
-            style={{ cursor: "pointer" }}
-          />
-        </div> */}
-
-        <div className="hidden md:flex items-center gap-8">
-          <a
-            href="#about"
-            onClick={(e) => handleScroll(e, "about")}
-            className="text-white hover:text-brand-orange transition-colors"
-          >
-            About
-          </a>
-          <a
-            href="#schedule"
-            onClick={(e) => handleScroll(e, "schedule")}
-            className="text-white hover:text-brand-orange transition-colors"
-          >
-            Programs
-          </a>
-          <a
-            href="#coaches"
-            onClick={(e) => handleScroll(e, "coaches")}
-            className="text-white hover:text-brand-orange transition-colors"
-          >
-            Coaches
-          </a>
-          <a
-            href="#pricing"
-            onClick={(e) => handleScroll(e, "pricing")}
-            className="text-white hover:text-brand-orange transition-colors"
-          >
-            Pricing
-          </a>
-          <a
-            href="#stories"
-            onClick={(e) => handleScroll(e, "stories")}
-            className="text-white hover:text-brand-orange transition-colors"
-          >
-            Testimonials
-          </a>
-          <a
-            href="#contact"
-            onClick={(e) => handleScroll(e, "contact")}
-            className="text-white hover:text-brand-orange transition-colors"
-          >
-            Contact
-          </a>
+        <div className="hidden md:flex items-center gap-5 text-[10px] font-black uppercase tracking-[0.16em] text-white/58 lg:gap-7 lg:text-[11px]">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleScroll(e, item.id)}
+              className={[
+                "nav-link",
+                isActive(item.id) ? "nav-link-active" : "",
+              ].join(" ")}
+              aria-current={isActive(item.id) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
 
         <a href={whatsappLink} className="hidden md:inline-flex btn-primary">
@@ -81,9 +65,7 @@ export default function Navbar({ isScrolled, onOpenMenu }) {
           aria-label="Menu"
           onClick={onOpenMenu}
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+          <FontAwesomeIcon icon={faBarsStaggered} className="h-5 w-5" />
         </button>
       </div>
     </nav>

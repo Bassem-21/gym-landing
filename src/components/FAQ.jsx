@@ -27,8 +27,8 @@ export default function FAQ() {
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-start">
           <div>
-            <span className="badge-green">QUICK ANSWERS</span>
-            <h2 className="mt-5 text-3xl font-extrabold uppercase tracking-[0.12em] md:text-4xl">
+            <span className="section-kicker">Quick answers</span>
+            <h2 className="mt-4 text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl md:text-5xl">
               Before You Visit
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
@@ -41,12 +41,13 @@ export default function FAQ() {
             {faqs.map((item) => (
               <details
                 key={item.question}
-                className="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-brand-orange/50 hover:bg-white/10"
+                className="group rounded-md border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand-orange/50 hover:bg-white/[0.07]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold uppercase tracking-[0.08em] text-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-black uppercase tracking-[0.08em] text-white">
                   {item.question}
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/15 text-brand-orange transition group-open:rotate-45">
-                    +
+                  <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-sm border border-white/15 text-brand-orange transition group-open:rotate-45">
+                    <span className="absolute h-0.5 w-3 bg-current" />
+                    <span className="absolute h-3 w-0.5 bg-current" />
                   </span>
                 </summary>
                 <p className="mt-4 text-sm leading-relaxed text-white/60">

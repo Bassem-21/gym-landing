@@ -1,8 +1,32 @@
-export default function MobileMenu({ open, onClose }) {
+const NAV_ITEMS = [
+  { label: "Programs", id: "why" },
+  { label: "About", id: "about" },
+  { label: "Coaches", id: "coaches" },
+  { label: "Schedule", id: "schedule" },
+  { label: "Pricing", id: "pricing" },
+  { label: "Results", id: "stories" },
+  { label: "FAQ", id: "faq" },
+  { label: "Contact", id: "contact" },
+];
+
+export default function MobileMenu({ activeSection, open, onClose }) {
   const whatsappLink =
     "https://wa.me/96170134290?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20session";
 
   if (!open) return null;
+
+  const handleScroll = (e, id) => {
+    e.preventDefault();
+    onClose();
+
+    window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const top = el.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top, behavior: "smooth" });
+    }, 0);
+  };
 
   return (
     <>
@@ -34,19 +58,24 @@ export default function MobileMenu({ open, onClose }) {
         </div>
 
         <nav className="mobile-nav-links">
-          <a href="#about" onClick={onClose}>About</a>
-          <a href="#schedule" onClick={onClose}>Programs</a>
-          <a href="#coaches" onClick={onClose}>Coaches</a>
-          <a href="#pricing" onClick={onClose}>Pricing</a>
-          <a href="#stories" onClick={onClose}>Testimonials</a>
-          <a href="#contact" onClick={onClose}>Contact</a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleScroll(e, item.id)}
+              className={activeSection === item.id ? "text-brand-orange" : ""}
+              aria-current={activeSection === item.id ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div className="mobile-menu-cta">
           <a href={whatsappLink} className="btn-primary w-full mb-4">
             Book a Free Trial
           </a>
-          <a href="#about" onClick={onClose} className="btn-outline w-full">
+          <a href="#about" onClick={(e) => handleScroll(e, "about")} className="btn-outline w-full">
             <svg
               className="w-5 h-5 mr-2"
               fill="currentColor"
@@ -54,7 +83,7 @@ export default function MobileMenu({ open, onClose }) {
             >
               <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
             </svg>
-            Explore the Gym
+            See the Gym
           </a>
         </div>
       </div>

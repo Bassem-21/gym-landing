@@ -80,11 +80,11 @@ export default function Footer() {
         <div className="absolute inset-0 flex items-center">
           <div className="container-page w-full">
             <div className="mx-auto max-w-4xl text-center my-4">
-              <h2 className="text-lg md:text-5xl font-extrabold tracking-[0.12em] uppercase text-white">
-                GET YOUR FIRST TRIAL VISIT
+              <h2 className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl md:text-5xl">
+                Book your first trial.
               </h2>
 
-              <p className="mt-3 text-xs sm:text-sm text-white/55 max-w-2xl mx-auto leading-relaxed">
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/62 sm:text-base">
                 Try the facility, meet a coach, and get a simple plan for your
                 first week of training.
               </p>
@@ -104,7 +104,7 @@ export default function Footer() {
                   required
                   className="
                     w-full md:w-[360px]
-                    rounded-xl md:rounded-r-none
+                    rounded-md md:rounded-r-none
                     bg-black/55 border border-white/15
                     px-5 py-3
                     text-white/85 placeholder:text-white/35
@@ -115,9 +115,9 @@ export default function Footer() {
                 <button
                   type="submit"
                   className="
-                    rounded-xl md:rounded-l-none
+                    rounded-md md:rounded-l-none
                     bg-brand-green
-                    text-black font-extrabold tracking-[0.12em] uppercase
+                    text-black font-black tracking-[0.12em] uppercase
                     px-10 py-3
                     shadow-[0_12px_30px_rgba(0,0,0,0.35)]
                     hover:brightness-110 transition
@@ -156,7 +156,7 @@ export default function Footer() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 px-5">
             <div className="md:col-span-4">
-              <div className="text-white font-extrabold tracking-[0.08em] uppercase">
+              <div className="text-white font-black tracking-[0.08em] uppercase">
                 ELITEFIT
               </div>
 
@@ -197,7 +197,7 @@ export default function Footer() {
 function FooterCol({ title, links, onLinkClick }) {
   return (
     <div>
-      <div className="text-[rgba(92,113,70,0.95)] font-extrabold tracking-[0.06em] uppercase text-sm">
+      <div className="text-sm font-black uppercase tracking-[0.06em] text-brand-green">
         {title}
       </div>
 
@@ -220,16 +220,16 @@ function FooterCol({ title, links, onLinkClick }) {
 
 function ContactCard({ icon, label, value, detail }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+    <div className="rounded-md border border-white/10 bg-white/[0.04] p-5">
       <div className="flex items-start gap-4">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-orange/15 text-brand-orange">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand-orange/15 text-brand-orange">
           <FontAwesomeIcon icon={icon} />
         </div>
         <div>
-          <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/35">
+          <div className="text-[10px] font-black uppercase tracking-[0.18em] text-white/35">
             {label}
           </div>
-          <div className="mt-1 text-sm font-extrabold text-white">{value}</div>
+          <div className="mt-1 text-sm font-black text-white">{value}</div>
           <div className="mt-1 text-xs leading-relaxed text-white/45">
             {detail}
           </div>
@@ -247,7 +247,7 @@ function SocialIcon({ icon, href = "#", label }) {
       rel="noopener noreferrer"
       aria-label={label}
       className="
-        h-9 w-9 rounded-full
+        h-9 w-9 rounded-md
         grid place-items-center
         border border-[rgba(92,113,70,0.7)]
         text-brand-green
