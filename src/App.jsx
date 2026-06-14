@@ -9,6 +9,8 @@ import ClassSchedule from "./components/ClassSchedule";
 import Footer from "./components/Footer";
 import SuccessStories from "./components/SuccessStories";
 import PricingPasses from "./components/PricingPasses";
+import FAQ from "./components/FAQ";
+import StickyCTA from "./components/StickyCTA";
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,7 +32,9 @@ export default function App() {
       <ClassSchedule />
       <PricingPasses />
       <SuccessStories />
+      <FAQ />
       <Footer />
+      <StickyCTA />
     </>
   );
 }

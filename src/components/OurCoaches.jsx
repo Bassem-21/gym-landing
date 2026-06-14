@@ -89,7 +89,7 @@ export default function OurCoaches() {
         <div className="text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-[0.12em] uppercase">
             MEET OUR{" "}
-            <span className="text-color-brand-orange">ELITE COACHES</span>
+            <span className="text-brand-orange">ELITE COACHES</span>
           </h2>
           <p className="mt-3 text-sm md:text-base text-white/70 max-w-2xl mx-auto">
             Train with certified professionals who are passionate about your success
@@ -184,7 +184,7 @@ function CoachCard({ coach }) {
           {coach.name}
         </h3>
 
-        <p className="mt-2 text-sm font-semibold text-color-brand-orange">
+        <p className="mt-2 text-sm font-semibold text-brand-orange">
           {coach.role}
         </p>
 

@@ -1,4 +1,7 @@
 export default function Hero() {
+  const whatsappLink =
+    "https://wa.me/96170134290?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20session";
+
   return (
     <section className="hero" id="hero">
       <div className="hero-overlay" />
@@ -33,7 +36,7 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 mb-12">
-          <button className="btn-primary w-full md:w-auto">
+          <a href={whatsappLink} className="btn-primary w-full md:w-auto">
             Start Your Journey
             <svg
               className="w-5 h-5 ml-2"
@@ -48,9 +51,9 @@ export default function Hero() {
                 d="M13 7l5 5m0 0l-5 5m5-5H6"
               />
             </svg>
-          </button>
+          </a>
 
-          <button className="btn-outline w-full md:w-auto">
+          <a href="#about" className="btn-outline w-full md:w-auto">
             <svg
               className="w-5 h-5 mr-2"
               fill="currentColor"
@@ -58,8 +61,8 @@ export default function Hero() {
             >
               <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
             </svg>
-            Watch Tour
-          </button>
+            Explore the Gym
+          </a>
         </div>
 
         <div className="flex flex-row justify-center sm:justify-start gap-6 sm:gap-8 md:gap-12">

@@ -1,4 +1,7 @@
 export default function Navbar({ isScrolled, onOpenMenu }) {
+  const whatsappLink =
+    "https://wa.me/96170134290?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20session";
+
   const handleScroll = (e, id) => {
     e.preventDefault();
     const el = document.getElementById(id);
@@ -40,6 +43,13 @@ export default function Navbar({ isScrolled, onOpenMenu }) {
             Programs
           </a>
           <a
+            href="#coaches"
+            onClick={(e) => handleScroll(e, "coaches")}
+            className="text-white hover:text-brand-orange transition-colors"
+          >
+            Coaches
+          </a>
+          <a
             href="#pricing"
             onClick={(e) => handleScroll(e, "pricing")}
             className="text-white hover:text-brand-orange transition-colors"
@@ -62,9 +72,9 @@ export default function Navbar({ isScrolled, onOpenMenu }) {
           </a>
         </div>
 
-        <button className="hidden md:inline-flex btn-primary">
+        <a href={whatsappLink} className="hidden md:inline-flex btn-primary">
           Book a Free Trial
-        </button>
+        </a>
 
         <button
           className="md:hidden text-white p-2"

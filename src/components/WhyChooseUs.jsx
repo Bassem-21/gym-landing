@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faDumbbell,
-  faPersonRunning,
-  faHeartPulse,
+  faAppleWhole,
   faBolt,
   faBullseye,
-  faAppleWhole
+  faDumbbell,
+  faHeartPulse,
+  faPersonRunning,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function WhyChooseUs() {
@@ -68,7 +68,7 @@ export default function WhyChooseUs() {
                        h-10 w-10 rounded-full border border-white/20
                        bg-black/40 hover:bg-white/10 transition"
           >
-            <span className="text-white text-xl leading-none">‹</span>
+            <span className="text-white text-xl leading-none">&lt;</span>
           </button>
 
           <button
@@ -78,7 +78,7 @@ export default function WhyChooseUs() {
                        h-10 w-10 rounded-full border border-white/20
                        bg-black/40 hover:bg-white/10 transition"
           >
-            <span className="text-white text-xl leading-none">›</span>
+            <span className="text-white text-xl leading-none">&gt;</span>
           </button>
 
           <div className="grid grid-cols-3 gap-7">
@@ -159,7 +159,6 @@ function ChooseCard({ featured, title, desc, icon, secondaryIcon }) {
           {title}
         </h3>
 
-        {/* Description */}
         <p
           className={[
             "mt-4 text-sm leading-relaxed transition-all duration-300",
@@ -170,7 +169,6 @@ function ChooseCard({ featured, title, desc, icon, secondaryIcon }) {
           {desc}
         </p>
 
-        {/* Show more / less */}
         <div className="mt-6 flex items-center justify-between">
           <button
             onClick={() => setExpanded((v) => !v)}
@@ -180,7 +178,7 @@ function ChooseCard({ featured, title, desc, icon, secondaryIcon }) {
             ].join(" ")}
           >
             {expanded ? "SHOW LESS" : "SHOW MORE"}
-            <span aria-hidden="true">{expanded ? "↖" : "↘"}</span>
+            <span aria-hidden="true">{expanded ? "^" : "v"}</span>
           </button>
         </div>
       </div>
