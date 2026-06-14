@@ -247,32 +247,32 @@ export default function ClassSchedule() {
   };
 
   return (
-    <section ref={sectionRef} id="schedule" className="section section-dark pb-8">
-      <div className="container-page border-b border-white/15 pb-16">
-        {/* Title */}
-        <div className="text-center">
-          <h2 className="text-4xl md:text-6xl font-extrabold tracking-[0.08em] uppercase">
-            <span className="text-white">CLASS </span>
-            <span className="text-brand-orange">SCHEDULE</span>
-          </h2>
-          <p className="mt-4 text-base md:text-lg text-white/65">
-            Choose from a variety of classes throughout the week
+    <section ref={sectionRef} id="schedule" className="section section-dark">
+      <div className="container-page">
+        <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+          <div>
+            <span className="section-kicker">Weekly board</span>
+            <h2 className="section-title">Your next session is already planned.</h2>
+          </div>
+          <p className="section-copy md:ml-auto">
+            Morning, afternoon, and evening blocks keep training easy to fit
+            around work, school, and the days when motivation is not enough.
           </p>
         </div>
 
         {/* Desktop / Tablet table */}
         <div className="mt-14 hidden md:block">
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+          <div className="overflow-hidden rounded-md border border-white/10 bg-white/[0.04]">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-white/10">
-                  <th className="text-left px-6 py-5 text-white/70 font-semibold">
+                <tr className="bg-white/[0.06]">
+                  <th className="text-left px-6 py-5 text-[11px] font-black uppercase tracking-[0.16em] text-white/55">
                     Time
                   </th>
                   {days.map((d) => (
                     <th
                       key={d}
-                      className="text-center px-6 py-5 text-white/70 font-semibold"
+                      className="px-6 py-5 text-center text-[11px] font-black uppercase tracking-[0.16em] text-white/55"
                     >
                       {d}
                     </th>
@@ -287,15 +287,12 @@ export default function ClassSchedule() {
               </thead>
 
               <tbody>
-                {visibleSchedule.map((row, idx) => (
+                {visibleSchedule.map((row) => (
                   <tr
                     key={row.time}
-                    className={[
-                      idx % 2 === 0 ? "bg-black/30" : "bg-neutral-900",
-                      "border-t border-white/10",
-                    ].join(" ")}
+                    className="border-t border-white/10 bg-brand-dark/70"
                   >
-                    <td className="px-4 py-4 text-left font-extrabold text-brand-orange">
+                    <td className="px-4 py-4 text-left font-black text-brand-orange">
                       {row.time}
                     </td>
 
@@ -316,7 +313,7 @@ export default function ClassSchedule() {
           {visibleSchedule.map((row) => (
             <div
               key={row.time}
-              className="rounded-2xl border border-white/10 bg-white/10 p-6"
+              className="rounded-md border border-white/10 bg-white/[0.05] p-6"
             >
               <div className="text-brand-orange font-extrabold text-2xl tracking-[0.04em]">
                 {row.time}
@@ -346,8 +343,7 @@ export default function ClassSchedule() {
           <button
             type="button"
             onClick={handleToggle}
-            className="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold
-                       border border-white/20 text-white hover:bg-white/10 transition"
+            className="btn-secondary"
           >
             {showAll ? "View less" : "View more"}
           </button>
@@ -361,7 +357,7 @@ function Pill({ value }) {
   if (!value || value === "-") return <span className="text-white/30">-</span>;
 
   return (
-    <span className="inline-flex items-center justify-center rounded-lg bg-[rgba(92,113,70,0.18)] px-5 py-2 text-sm font-semibold text-[rgba(92,113,70,0.95)]">
+    <span className="inline-flex items-center justify-center rounded-md border border-brand-green/20 bg-brand-green/10 px-4 py-2 text-xs font-black uppercase tracking-[0.06em] text-brand-green">
       {value}
     </span>
   );

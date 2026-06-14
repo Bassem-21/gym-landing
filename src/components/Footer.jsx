@@ -1,14 +1,17 @@
 import { useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import {
+  faClock,
+  faLocationDot,
+  faPhone,
+} from "@fortawesome/free-solid-svg-icons";
 
 export default function Footer() {
-  // ✅ map each label to a section id on your page
   const phone = "96170134290";
   const message = encodeURIComponent(
     "Hello, I want to book a free trial session"
   );
-
   const whatsappLink = `https://wa.me/${phone}?text=${message}`;
 
   const columns = useMemo(
@@ -26,15 +29,13 @@ export default function Footer() {
       },
       {
         title: "Support",
-        links: [
-          { label: "Contact us", href: "#contact" },
-        ],
+        links: [{ label: "Contact us", href: "#contact" }],
       },
       {
         title: "FAQ",
         links: [
           { label: "Payment", href: "#pricing" },
-          { label: "Monthy pay", href: "#pricing" },
+          { label: "Monthly pay", href: "#pricing" },
           { label: "Work time", href: "#schedule" },
         ],
       },
@@ -42,7 +43,6 @@ export default function Footer() {
     []
   );
 
-  // ✅ smooth scroll helper
   const handleSmoothScroll = (e, href) => {
     if (!href?.startsWith("#")) return;
 
@@ -53,9 +53,20 @@ export default function Footer() {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const handleTrialSubmit = (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email");
+    const trialMessage = encodeURIComponent(
+      `Hello, I want to book a free trial session. My email is ${email}.`
+    );
+
+    window.open(`https://wa.me/${phone}?text=${trialMessage}`, "_blank");
+  };
+
   return (
     <footer id="contact" className="section section-dark p-0">
-      {/* ===== Top CTA strip (background image) ===== */}
       <div className="relative overflow-hidden">
         <div
           className="h-[300px] md:h-[320px] w-full bg-cover bg-center"
@@ -69,13 +80,13 @@ export default function Footer() {
         <div className="absolute inset-0 flex items-center">
           <div className="container-page w-full">
             <div className="mx-auto max-w-4xl text-center my-4">
-              <h2 className="text-lg md:text-5xl font-extrabold tracking-[0.12em] uppercase text-white">
-                GET YOUR FIRST TRIAL VISIT
+              <h2 className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl md:text-5xl">
+                Book your first trial.
               </h2>
 
-              <p className="mt-3 text-xs sm:text-sm text-white/55 max-w-2xl mx-auto leading-relaxed">
-                It is a long established fact that a reader will be distracted by the readable
-                content of a page when looking at its layout. The point of using Lorem Ipsum.
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/62 sm:text-base">
+                Try the facility, meet a coach, and get a simple plan for your
+                first week of training.
               </p>
 
               <form
@@ -84,14 +95,16 @@ export default function Footer() {
                   flex flex-col md:flex-row
                   items-stretch gap-3 md:gap-0 justify-center
                 "
-                onSubmit={(e) => e.preventDefault()}
+                onSubmit={handleTrialSubmit}
               >
                 <input
+                  name="email"
                   type="email"
-                  placeholder="jahongirov@gmail.com"
+                  placeholder="your@email.com"
+                  required
                   className="
                     w-full md:w-[360px]
-                    rounded-xl md:rounded-r-none
+                    rounded-md md:rounded-r-none
                     bg-black/55 border border-white/15
                     px-5 py-3
                     text-white/85 placeholder:text-white/35
@@ -102,15 +115,15 @@ export default function Footer() {
                 <button
                   type="submit"
                   className="
-                    rounded-xl md:rounded-l-none
+                    rounded-md md:rounded-l-none
                     bg-brand-green
-                    text-black font-extrabold tracking-[0.12em] uppercase
+                    text-black font-black tracking-[0.12em] uppercase
                     px-10 py-3
                     shadow-[0_12px_30px_rgba(0,0,0,0.35)]
                     hover:brightness-110 transition
                   "
                 >
-                  SUBMIT
+                  BOOK NOW
                 </button>
               </form>
             </div>
@@ -118,23 +131,44 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* ===== Bottom footer ===== */}
       <div className="bg-black">
         <div className="container-page py-10">
+          <div className="mb-10 grid gap-4 md:grid-cols-3">
+            <ContactCard
+              icon={faLocationDot}
+              label="Location"
+              value="Downtown Training District"
+              detail="Visit us for a guided first session"
+            />
+            <ContactCard
+              icon={faClock}
+              label="Opening Hours"
+              value="Mon-Sat 8:00-22:00"
+              detail="Sunday open gym by schedule"
+            />
+            <ContactCard
+              icon={faPhone}
+              label="Contact"
+              value="+961 70 134 290"
+              detail="Fastest replies on WhatsApp"
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 px-5">
             <div className="md:col-span-4">
-              <div className="text-white font-extrabold tracking-[0.08em] uppercase">
-                GYMTEAM
+              <div className="text-white font-black tracking-[0.08em] uppercase">
+                ELITEFIT
               </div>
 
               <p className="mt-3 text-sm text-white/50 max-w-xs leading-relaxed">
-                Lorem ipsum is simply dummy text of the printing and typesetting industry
+                Strength training, conditioning, coaching, and community for
+                members who want steady progress.
               </p>
 
-            <div className="mt-5 flex gap-3">
-              <SocialIcon icon={faInstagram} href="#" label="Instagram" />
-              <SocialIcon icon={faWhatsapp} href={whatsappLink} label="WhatsApp" />
-            </div>
+              <div className="mt-5 flex gap-3">
+                <SocialIcon icon={faInstagram} href="#" label="Instagram" />
+                <SocialIcon icon={faWhatsapp} href={whatsappLink} label="WhatsApp" />
+              </div>
             </div>
 
             <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-10">
@@ -152,7 +186,7 @@ export default function Footer() {
           <div className="mt-10 h-px bg-white/10" />
 
           <div className="mt-5 text-xs text-white/35">
-            Copyright 2023 All rights reserved
+            Copyright 2026 All rights reserved
           </div>
         </div>
       </div>
@@ -163,7 +197,7 @@ export default function Footer() {
 function FooterCol({ title, links, onLinkClick }) {
   return (
     <div>
-      <div className="text-[rgba(92,113,70,0.95)] font-extrabold tracking-[0.06em] uppercase text-sm">
+      <div className="text-sm font-black uppercase tracking-[0.06em] text-brand-green">
         {title}
       </div>
 
@@ -184,6 +218,27 @@ function FooterCol({ title, links, onLinkClick }) {
   );
 }
 
+function ContactCard({ icon, label, value, detail }) {
+  return (
+    <div className="rounded-md border border-white/10 bg-white/[0.04] p-5">
+      <div className="flex items-start gap-4">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand-orange/15 text-brand-orange">
+          <FontAwesomeIcon icon={icon} />
+        </div>
+        <div>
+          <div className="text-[10px] font-black uppercase tracking-[0.18em] text-white/35">
+            {label}
+          </div>
+          <div className="mt-1 text-sm font-black text-white">{value}</div>
+          <div className="mt-1 text-xs leading-relaxed text-white/45">
+            {detail}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SocialIcon({ icon, href = "#", label }) {
   return (
     <a
@@ -192,7 +247,7 @@ function SocialIcon({ icon, href = "#", label }) {
       rel="noopener noreferrer"
       aria-label={label}
       className="
-        h-9 w-9 rounded-full
+        h-9 w-9 rounded-md
         grid place-items-center
         border border-[rgba(92,113,70,0.7)]
         text-brand-green

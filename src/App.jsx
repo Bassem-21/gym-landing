@@ -9,20 +9,64 @@ import ClassSchedule from "./components/ClassSchedule";
 import Footer from "./components/Footer";
 import SuccessStories from "./components/SuccessStories";
 import PricingPasses from "./components/PricingPasses";
+import FAQ from "./components/FAQ";
+import StickyCTA from "./components/StickyCTA";
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const sectionIds = [
+      "hero",
+      "why",
+      "about",
+      "coaches",
+      "schedule",
+      "pricing",
+      "stories",
+      "faq",
+      "contact",
+    ];
+
+    const handleScroll = () => {
+      const offset = 120;
+
+      setIsScrolled(window.scrollY > 50);
+
+      const current = sectionIds.reduce((latest, id) => {
+        const section = document.getElementById(id);
+        if (!section) return latest;
+
+        const top = section.getBoundingClientRect().top;
+        return top <= offset ? id : latest;
+      }, "hero");
+
+      setActiveSection(current);
+    };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   return (
     <>
-      <Navbar isScrolled={isScrolled} onOpenMenu={() => setIsMenuOpen(true)} />
-      <MobileMenu open={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <Navbar
+        activeSection={activeSection}
+        isScrolled={isScrolled}
+        onOpenMenu={() => setIsMenuOpen(true)}
+      />
+      <MobileMenu
+        activeSection={activeSection}
+        open={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+      />
       <Hero />
       <WhyChooseUs />
       <AboutOurGym />
@@ -30,7 +74,9 @@ export default function App() {
       <ClassSchedule />
       <PricingPasses />
       <SuccessStories />
+      <FAQ />
       <Footer />
+      <StickyCTA />
     </>
   );
 }
